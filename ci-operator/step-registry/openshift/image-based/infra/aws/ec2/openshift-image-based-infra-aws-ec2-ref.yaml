@@ -18,6 +18,18 @@ ref:
   - name: EC2_AMI
     default: "ami-0a8e177878538c9c3"
     documentation: Host's AMI configuration. This defaults to us-west-2, x86_64, rhel9.3
+  - name: BASE_DOMAIN
+    default: ""
+    documentation: |-
+      A fully-qualified domain or subdomain name. The base domain of the cloud
+      provider is used for setting baseDomain variable of the install
+      configuration of the cluster.
+  - name: USER_TAGS
+    default: ""
+    documentation: |-
+      Add '${KEY} ${VALUE}\n' lines to declare additional user tags for the
+      cluster. For example 'keyA valueA\nkeyB valueB\n', but with actual
+      newlines.
   documentation: |-
     Create an EC2 instance running in a VPC with port 22 open, the public key ${CLUSTER_PROFILE_DIR}/ssh-publickey.
     This job uses cloudformation to stand up the ec2 instance, please use `- ref: aws-deprovision-stacks` to deprovision resource.
